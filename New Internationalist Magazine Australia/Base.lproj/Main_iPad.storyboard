@@ -1281,7 +1281,7 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cj5-tj-WO3">
-                                <rect key="frame" x="0.0" y="0.0" width="540" height="44"/>
+                                <rect key="frame" x="0.0" y="20" width="540" height="44"/>
                                 <items>
                                     <barButtonItem systemItem="stop" id="oJW-ZT-un2">
                                         <color key="tintColor" red="0.29803921570000003" green="0.64705882349999999" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1289,7 +1289,7 @@
                                             <action selector="dismissButtonTapped:" destination="Mze-ob-E7u" id="jui-JE-y9B"/>
                                         </connections>
                                     </barButtonItem>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="HVK-cF-yA9"/>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="HVK-cF-yA9"/>
                                     <barButtonItem enabled="NO" title="website" id="ws9-UA-Atw"/>
                                     <barButtonItem style="plain" systemItem="flexibleSpace" id="U6s-pM-GIl"/>
                                     <barButtonItem image="UIWebViewBack.png" id="54m-KT-UlB">
@@ -1298,28 +1298,28 @@
                                             <action selector="backButtonTapped:" destination="Mze-ob-E7u" id="390-HP-iku"/>
                                         </connections>
                                     </barButtonItem>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="Ub5-DS-ncX"/>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="Ub5-DS-ncX"/>
                                     <barButtonItem image="UIWebViewNext.png" id="XIa-AT-Inh">
                                         <color key="tintColor" red="0.29803921570000003" green="0.64705882349999999" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <connections>
                                             <action selector="forwardButtonTapped:" destination="Mze-ob-E7u" id="h2K-Bh-bjA"/>
                                         </connections>
                                     </barButtonItem>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="RTg-zM-Dje"/>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="RTg-zM-Dje"/>
                                     <barButtonItem systemItem="refresh" id="rmM-pQ-j6P">
                                         <color key="tintColor" red="0.29803921570000003" green="0.64705882349999999" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <connections>
                                             <action selector="refreshButtonTapped:" destination="Mze-ob-E7u" id="OW5-PZ-GBX"/>
                                         </connections>
                                     </barButtonItem>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="L2p-6R-e3G"/>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="L2p-6R-e3G"/>
                                     <barButtonItem title="Item" image="safari" catalog="system" style="plain" id="lCO-Qs-33U">
                                         <color key="tintColor" red="0.29803921570000003" green="0.64705882349999999" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <connections>
                                             <action selector="openInSafariTapped:" destination="Mze-ob-E7u" id="QXM-K2-7Kf"/>
                                         </connections>
                                     </barButtonItem>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="OMB-cW-NcS"/>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="OMB-cW-NcS"/>
                                     <barButtonItem systemItem="action" id="usd-Of-4oa">
                                         <color key="tintColor" red="0.29803921570000003" green="0.64705882349999999" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <connections>
@@ -1329,7 +1329,7 @@
                                 </items>
                             </toolbar>
                             <webView contentMode="scaleToFill" scalesPageToFit="YES" translatesAutoresizingMaskIntoConstraints="NO" id="R0X-fd-Q3G">
-                                <rect key="frame" x="0.0" y="44" width="540" height="556"/>
+                                <rect key="frame" x="0.0" y="84" width="540" height="516"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <dataDetectorType key="dataDetectorTypes" phoneNumber="YES" link="YES" address="YES"/>
                                 <connections>
@@ -1337,16 +1337,16 @@
                                 </connections>
                             </webView>
                             <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.050000000000000003" translatesAutoresizingMaskIntoConstraints="NO" id="RO2-2o-CF5">
-                                <rect key="frame" x="0.0" y="44" width="540" height="4"/>
+                                <rect key="frame" x="0.0" y="84" width="540" height="4"/>
                             </progressView>
                         </subviews>
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="cj5-tj-WO3" firstAttribute="top" secondItem="Z3Y-72-Lhz" secondAttribute="top" id="Ing-EK-yE0"/>
-                            <constraint firstItem="RO2-2o-CF5" firstAttribute="top" secondItem="cj5-tj-WO3" secondAttribute="bottom" id="Pmf-JZ-aAU"/>
+                            <constraint firstItem="cj5-tj-WO3" firstAttribute="top" secondItem="Z3Y-72-Lhz" secondAttribute="top" constant="20" id="Ing-EK-yE0"/>
+                            <constraint firstItem="RO2-2o-CF5" firstAttribute="top" secondItem="cj5-tj-WO3" secondAttribute="bottom" constant="20" id="Pmf-JZ-aAU"/>
                             <constraint firstItem="R0X-fd-Q3G" firstAttribute="leading" secondItem="Z3Y-72-Lhz" secondAttribute="leading" id="RGu-hn-W6u"/>
                             <constraint firstAttribute="trailing" secondItem="R0X-fd-Q3G" secondAttribute="trailing" id="WJu-rl-6IY"/>
-                            <constraint firstItem="R0X-fd-Q3G" firstAttribute="top" secondItem="cj5-tj-WO3" secondAttribute="bottom" id="XPc-1F-TNs"/>
+                            <constraint firstItem="R0X-fd-Q3G" firstAttribute="top" secondItem="cj5-tj-WO3" secondAttribute="bottom" constant="20" id="XPc-1F-TNs"/>
                             <constraint firstItem="jlP-B5-NKo" firstAttribute="top" secondItem="R0X-fd-Q3G" secondAttribute="bottom" id="fQf-iI-RRo"/>
                             <constraint firstItem="RO2-2o-CF5" firstAttribute="leading" secondItem="Z3Y-72-Lhz" secondAttribute="leading" id="iYK-mD-dzQ"/>
                             <constraint firstAttribute="trailing" secondItem="RO2-2o-CF5" secondAttribute="trailing" id="tuE-Fd-iSv"/>
@@ -1465,7 +1465,7 @@
         <image name="UIWebViewNext.png" width="12" height="21"/>
         <image name="new-internationalist-logo.png" width="177" height="52.5"/>
         <image name="ni-logo-grey.png" width="200" height="98.5"/>
-        <image name="safari" catalog="system" width="32" height="32"/>
+        <image name="safari" catalog="system" width="128" height="123"/>
         <systemColor name="systemGrayColor">
             <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
