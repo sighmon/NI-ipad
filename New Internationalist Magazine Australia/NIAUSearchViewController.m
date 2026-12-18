@@ -392,7 +392,7 @@ NSTimer *searchTimer;
             [self.webSearchArticlesArray addObjectsFromArray:jsonArray];
             [self.tableView reloadData];
         } else {
-            [[[UIAlertView alloc] initWithTitle:@"Search error" message:@"Sorry, either you don't have stable internet, or our site is down." delegate:self cancelButtonTitle:@"Try again." otherButtonTitles:nil] show];
+            [[[UIAlertView alloc] initWithTitle:@"Search error" message:NSLocalizedString(@"publisher_error", nil) delegate:self cancelButtonTitle:@"Close" otherButtonTitles:nil] show];
         }
     }
 

@@ -212,7 +212,7 @@ NSString *ArticleDidRefreshNotification = @"ArticleDidRefresh";
         [self.alertView show];
     } else if (![self.article isRailsServerReachable]) {
         // Pop an alert saying sorry, it's our problem
-        self.alertView = [[UIAlertView alloc] initWithTitle:@"Uh oh!" message:@"We're really really sorry! Looks like our server is unavailable. :-(" delegate:self cancelButtonTitle:@"Try again later." otherButtonTitles:nil];
+        self.alertView = [[UIAlertView alloc] initWithTitle:@"Uh oh!" message:NSLocalizedString(@"publisher_error", nil) delegate:self cancelButtonTitle:@"Close" otherButtonTitles:nil];
         [self.alertView show];
     } else {
         // Pop up an alert asking the user to subscribe!

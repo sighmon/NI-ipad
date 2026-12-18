@@ -13,7 +13,7 @@
 #import <SAMKeychain.h>
 #import "local.h"
 
-@interface NIAUViewController ()
+@interface NIAUViewController () <UIAlertViewDelegate>
 
 @end
 
@@ -69,7 +69,32 @@
 
 - (void)viewDidAppear:(BOOL)animated
 {
+    [super viewDidAppear:animated];
     [self sendGoogleAnalyticsStats];
+
+    static BOOL supportNoticeShownThisLaunch = NO;
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    BOOL firstNotice = ![defaults boolForKey:@"supportEndNoticeShown"];
+    if (!supportNoticeShownThisLaunch && !self.presentedViewController &&
+        (firstNotice || [defaults boolForKey:@"showHelp"])) {
+        supportNoticeShownThisLaunch = YES;
+        [NIAUHelper showHelpAlertWithMessage:NSLocalizedString(@"support_end_message", nil) andDelegate:self];
+    }
+}
+
+- (void)didPresentAlertView:(UIAlertView *)alertView
+{
+    if ([alertView.title isEqualToString:[NIAUHelper helpAlertTitle]]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"supportEndNoticeShown"];
+    }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+    if ([alertView.title isEqualToString:[NIAUHelper helpAlertTitle]] && buttonIndex == alertView.cancelButtonIndex) {
+        [[NSUserDefaults standardUserDefaults] setBool:NO forKey:@"showHelp"];
+        [NIAUHelper updateSharedUserDefaults];
+    }
 }
 
 - (void)viewDidDisappear:(BOOL)animated
